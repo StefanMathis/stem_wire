@@ -30,8 +30,8 @@ same wire:
 A stranded wire consisting of three wires of type `A` and two wires
 of type `B` can be represented as:
 
-- `WireGroup { wire: A, number_wires: 3 }`
-- `WireGroup { wire: B, number_wires: 2 }`
+- `WireGroup { wire: A, num_wires: 3 }`
+- `WireGroup { wire: B, num_wires: 2 }`
 
 These groups together form a [`StrandedWire`]:
 
@@ -56,8 +56,8 @@ let wire_b = RoundWire::new(
 
 // Returns OK because the vector of wires was not empty
 assert!(StrandedWire::new(vec![
-    WireGroup::new(Arc::new(wire_a), NonZero::new(3).unwrap()),
-    WireGroup::new(Arc::new(wire_b), NonZero::new(2).unwrap()),
+    WireGroup::new(wire_a, NonZero::new(3).unwrap()),
+    WireGroup::new(wire_b, NonZero::new(2).unwrap()),
 ]).is_ok());
 ```
 */
@@ -67,13 +67,16 @@ pub struct WireGroup {
     /// The wire used in the group.
     pub wire: Arc<dyn Wire>,
     /// Number of times [`WireGroup::wire`] appears in the group.
-    pub number_wires: NonZeroUsize,
+    pub num_wires: NonZeroUsize,
 }
 
 impl WireGroup {
     /// Returns a new wire group from the wire type and the number of wires.
-    pub fn new(wire: Arc<dyn Wire>, number_wires: NonZeroUsize) -> Self {
-        return Self { wire, number_wires };
+    pub fn new<W: Wire>(wire: W, num_wires: NonZeroUsize) -> Self {
+        return Self {
+            wire: Arc::new(wire),
+            num_wires,
+        };
     }
 }
 
@@ -94,8 +97,8 @@ of different materials are usually not used together in a stranded wire.
 A stranded wire consisting of three wires of type `A` and two wires
 of type `B` can be represented as:
 
-- `WireGroup { wire: A, number_wires: 3 }`
-- `WireGroup { wire: B, number_wires: 2 }`
+- `WireGroup { wire: A, num_wires: 3 }`
+- `WireGroup { wire: B, num_wires: 2 }`
 
 These groups together form a [`StrandedWire`]:
 
@@ -120,8 +123,8 @@ let wire_b = RoundWire::new(
 
 // Returns OK because the vector of wires was not empty
 assert!(StrandedWire::new(vec![
-    WireGroup::new(Arc::new(wire_a), NonZero::new(3).unwrap()),
-    WireGroup::new(Arc::new(wire_b), NonZero::new(2).unwrap()),
+    WireGroup::new(wire_a, NonZero::new(3).unwrap()),
+    WireGroup::new(wire_b, NonZero::new(2).unwrap()),
 ]).is_ok());
 ```
  */
@@ -168,8 +171,8 @@ impl StrandedWire {
         ).unwrap();
 
     assert!(StrandedWire::new(vec![
-        WireGroup::new(Arc::new(wire_a.clone()), NonZero::new(3).unwrap()),
-        WireGroup::new(Arc::new(wire_b), NonZero::new(2).unwrap()),
+        WireGroup::new(wire_a.clone(), NonZero::new(3).unwrap()),
+        WireGroup::new(wire_b, NonZero::new(2).unwrap()),
     ]).is_ok());
 
     // Empty list
@@ -177,8 +180,8 @@ impl StrandedWire {
 
     // Not all wires have the same material
     assert!(StrandedWire::new(vec![
-        WireGroup::new(Arc::new(wire_a), NonZero::new(3).unwrap()),
-        WireGroup::new(Arc::new(wire_c), NonZero::new(2).unwrap()),
+        WireGroup::new(wire_a, NonZero::new(3).unwrap()),
+        WireGroup::new(wire_c, NonZero::new(2).unwrap()),
     ]).is_err());
     ```
      */
@@ -222,7 +225,7 @@ impl Wire for StrandedWire {
             .par_iter()
             .map(|strand| {
                 return strand.wire.effective_conductor_area(zone_area, turns)
-                    * (usize::from(strand.number_wires) as f64);
+                    * (usize::from(strand.num_wires) as f64);
             })
             .sum();
     }
@@ -234,7 +237,7 @@ impl Wire for StrandedWire {
             .par_iter()
             .map(|strand| {
                 return strand.wire.effective_overall_area(zone_area, turns)
-                    * (usize::from(strand.number_wires) as f64);
+                    * (usize::from(strand.num_wires) as f64);
             })
             .sum();
     }
