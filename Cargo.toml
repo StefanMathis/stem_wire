@@ -2,7 +2,7 @@
 name = "stem_wire"
 version = "0.4.0"
 edition = "2024"
-description = "Wire definition for stem - a Simulation Toolbox for Electric Motors."
+description = "Wire definition for stem - a Simulation Toolbox for Electric Machines."
 readme = "README.md"
 license  = "MIT OR Apache-2.0"
 repository = "https://github.com/StefanMathis/stem_wire.git"
@@ -19,9 +19,11 @@ serde = { version = "1", features = ["derive", "rc"], optional = true }
 compare_variables = { version = "0.3", features = ["proc_macro"] }
 dyn-clone = "1"
 typetag = { version = "^0.2", optional = true }
+embed-doc-image = { version = "0.1.4", optional = true }
 
 [features]
 default = []
+doc-images = ["dep:embed-doc-image"]
 serde = ["dep:serde_mosaic", "dep:deserialize_untagged_verbose_error", "dep:serde", "dep:typetag", "stem_material/serde"]
 
 [dev-dependencies]
@@ -30,4 +32,4 @@ indoc = "1.0"
 serde_yaml = "0.8"
 
 [package.metadata.docs.rs]
-features = ["serde"]
+features = ["serde", "doc-images"]
