@@ -99,7 +99,7 @@ mod cairo_tests {
                 outer_diameter: 1 mm
                 inner_diameter: 0 mm
                 insulation_thickness: 0 mm
-          number_wires: 1
+          num_wires: 1
         - wire:
             RoundWire:
                 conductor_material:
@@ -107,7 +107,7 @@ mod cairo_tests {
                 outer_diameter: 1 mm
                 inner_diameter: 0 mm
                 insulation_thickness: 0 mm
-          number_wires: 2
+          num_wires: 2
             "};
 
         let wire = create_dbm()
@@ -137,7 +137,7 @@ mod cairo_tests {
                 outer_diameter: 0.63 mm
                 inner_diameter: 0 mm
                 insulation_thickness: 0.04725 mm
-          number_wires: 3
+          num_wires: 3
             "};
 
         let wire = create_dbm()
